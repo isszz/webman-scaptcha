@@ -253,7 +253,7 @@ class Captcha
                 throw new CaptchaException('The IP address has been changed. The verification failed.');
             }
 
-            if(!isset($payload['ua']) || crc32(request()->header('User-Agent')) !== $payload['ua']) {
+            if(!isset($payload['ua']) || crc32((string) request()->header('User-Agent')) !== $payload['ua']) {
                 throw new CaptchaException('The device has been switched, and the verification fails.');
             }
 
